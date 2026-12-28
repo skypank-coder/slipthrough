@@ -22,7 +22,11 @@ export function pool(topic: Topic, like: Question[]): Question[] {
   } else if (topic === "negatives") {
     for (let a = -9; a <= 9; a++) for (let b = -9; b <= 9; b++) if (a && b && a !== b && (a < 0 || b < 0) && Math.abs(a) !== Math.abs(b)) { const B = b < 0 ? `(${b})` : `${b}`; L.push(`${a} + ${B}`, `${a} - ${B}`); }
   } else if (topic === "order") {
-    for (const a of [2, 3, 4, 5, 6, 8, 10, 12, 18, 20, 24]) for (const b of [2, 3, 4, 5]) for (const c of [2, 3, 4]) L.push(`${a} + ${b} × ${c}`, `${a} - ${b} + ${c}`, `${a} ÷ ${b} × ${c}`, `${a} × (${b} + ${c})`, `${a} - ${b} × ${c}`, `${a} + ${b}^${c}`, `${a} - ${b} + ${c}^2`, `${a} × ${b}^2`, `${a} ÷ ${b} × ${c}^2`, `${a} × (${b} + ${c}^2)`, `${a} - ${b} + ${c} × ${b}`, `${a} + ${a} ÷ ${b} × ${c}`, `${a} + ${b} × (${c} + 1)`, `${a} - ${b} + ${c} × (${b} + 1)`);
+    for (const a of [6, 8, 9, 10, 12, 15, 18, 20, 24]) for (const b of [2, 3, 4, 5]) for (const c of [2, 3, 4, 5]) if (a !== b && b !== c && a !== c) {
+      L.push(`${a} + ${b} × ${c}`, `${a} × (${b} + ${c})`, `${a} + ${b} × ${c}^2`, `${b} × ${c}^2`, `${b} × (${a} + ${c}^2)`, `${a} + ${b} × (${c} + 1)`);
+      if (a - b > 1) L.push(`${a} - ${b} + ${c}`, `${a} - ${b} + ${c}^2`, `${a} - ${b} + ${c} × ${b + 1}`, `${a} - ${b} + ${c} × (${b} + 1)`);
+      if (a % b === 0) L.push(`${a} ÷ ${b} × ${c}`, `${a} ÷ ${b} × ${c}^2`, `${c + 5} + ${a} ÷ ${b} × ${c}`, `${a} ÷ ${b} × (${c} + 1)`);
+    }
   } else for (const p of [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 8, 4, 2]) for (const n of [20, 40, 50, 60, 80, 120, 150, 200, 300, 400]) L.push(`${p}% of ${n}`);
   const seen = new Set<string>(), out: Question[] = [];
   for (const l of L) { const p = parseLine(l); if (p.ok && p.q.topic === topic && !seen.has(p.q.text)) { const t = tidy(p.q); if (t) { seen.add(p.q.text); out.push(p.q); } } }

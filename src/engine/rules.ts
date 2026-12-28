@@ -9,7 +9,7 @@ export const TOPICS: Record<Topic, string> = {
   decimals: "Comparing decimals", fractions: "Comparing fractions", "fraction-sums": "Adding and subtracting fractions",
   subtraction: "Whole number subtraction", negatives: "Negative numbers", order: "Order of operations and powers", percent: "Percentages",
 };
-const SS = "Steinle and Stacey, 2004", CR = "Clarke and Roche, 2009", BB = "Brown and Burton, 1978", LA = "Lamb and others, 2014", TB = "Tabak, 2019", OWN = "Common classroom slip, no study cited";
+const SS = "Steinle and Stacey, 2004", CR = "Clarke, Roche and Mitchell, 2007", BB = "Brown and Burton, 1978", TB = "Tabak, 2019", UP = "Eaves, Attridge and Gilmore, 2025", WM = "Wits Maths Connect", OWN = "Common classroom slip, no study cited";
 
 /* ---------- comparing ---------- */
 type Key = (x: Written) => number[];
@@ -128,18 +128,18 @@ export const IDEAS: Idea[] = [
   { id: "zerozero", topic: "subtraction", name: "Zero take away 4 is 0", says: "You can't take from nothing, so it stays nothing.", source: BB, on: topZero, answer: column("zeroZero") },
   { id: "acrosszero", topic: "subtraction", name: "Borrow from a zero and stop", says: "Turn the 0 into 9, and don't touch the next one.", source: BB, on: (q) => String(nums(q)[0]?.v.n ?? "").slice(1, -1).includes("0"), answer: column("acrossZero") },
 
-  { id: "nosign", topic: "negatives", name: "Ignore the minus signs", says: "−5 + −1 is 6. The minus is just there.", source: LA,
+  { id: "nosign", topic: "negatives", name: "Ignore the minus signs", says: "−5 + −1 is 6. The minus is just there.", source: OWN,
     answer: (q) => (q.kind === "compare" ? compareWith(q.nums, (a, b) => cmp(abs(a.val), abs(b.val))) : signed(signless)(q)) },
-  { id: "twominus", topic: "negatives", name: "Two minuses always make a plus", says: "−3 − 4 has two minuses, so it is 7.", source: OWN,
+  { id: "twominus", topic: "negatives", name: "Two minuses always make a plus", says: "−3 − 4 has two minuses, so it is 7.", source: WM,
     on: (q) => sums(q) && minuses(q) > 1, answer: (q) => (q.kind === "compare" ? truth(q) : signed((a, b, o) => (o !== "*" && [isNeg(a), isNeg(b), o === "-"].filter(Boolean).length >= 2 ? add(abs(a), abs(b)) : right(a, b, o)))(q)) },
   { id: "firstsign", topic: "negatives", name: "Keep the first sign", says: "−3 + 5 starts with a minus, so it is −8.", source: OWN,
     on: (q) => q.kind === "calc", answer: (q) => (q.kind === "compare" ? truth(q) : signed((a, b, o) => { const r = signless(a, b, o); return isNeg(a) ? neg(r) : r; })(q)) },
-  { id: "stillminus", topic: "negatives", name: "Taking away always makes it smaller", says: "5 − (−2) must be less than 5, so it is 3.", source: LA,
+  { id: "stillminus", topic: "negatives", name: "Taking away always makes it smaller", says: "5 − (−2) must be less than 5, so it is 3.", source: OWN,
     on: (q) => q.kind === "calc" && op1(q) === "-" && isNeg(nums(q)[1].v), answer: (q) => (q.kind === "compare" ? truth(q) : signed((a, b, o) => (o === "-" && isNeg(b) ? sub(a, abs(b)) : right(a, b, o)))(q)) },
 
   { id: "leftright", topic: "order", name: "Just go left to right", says: "2 + 3 × 4 is 5 × 4, so 20.", source: TB, on: together("+-", "*/"), answer: ops({ flat: true }) },
-  { id: "plusfirst", topic: "order", name: "Adding comes before subtracting", says: "10 − 3 + 2 is 10 − 5, because A comes before S.", source: TB, on: together("+", "-"), answer: ops({ plusFirst: true }) },
-  { id: "timesfirst", topic: "order", name: "Times comes before divide", says: "12 ÷ 2 × 3 is 12 ÷ 6, because M comes before D.", source: TB, on: together("*", "/"), answer: ops({ timesFirst: true }) },
+  { id: "plusfirst", topic: "order", name: "Adding comes before subtracting", says: "10 − 3 + 2 is 10 − 5, because A comes before S.", source: UP, on: together("+", "-"), answer: ops({ plusFirst: true }) },
+  { id: "timesfirst", topic: "order", name: "Times comes before divide", says: "12 ÷ 2 × 3 is 12 ÷ 6, because M comes before D.", source: UP, on: together("*", "/"), answer: ops({ timesFirst: true }) },
   { id: "powertimes", topic: "order", name: "A power means times", says: "3² is 3 × 2, so 6.", source: OWN, on: has("^"), answer: ops({ powerIsTimes: true }) },
   { id: "nobrackets", topic: "order", name: "Brackets are decoration", says: "2 × (3 + 4) is 2 × 3 + 4, so 10.", source: OWN, on: has("("), answer: ops({ noBrackets: true }) },
 

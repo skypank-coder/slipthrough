@@ -32,19 +32,27 @@ export function fix(qs: Question[], passMark: number): { quiz: Question[]; swaps
     const others = ideasFor(topic).filter((d) => !ideas.includes(d)); // a swap must not bring in something the quiz was not about
     type Mark = { on: boolean[]; wrong: boolean[]; kinds: number };
     const mark = (q: Question): Mark => { const t = truth(q), w = ideas.map((d) => write(d, q)); return { on: ideas.map((d) => touches(d, q)), wrong: w.map((x) => x !== t), kinds: new Set(w).size }; };
+    // A short quiz is one mark, so the idea must cost enough on the whole quiz. On a long mixed set only the questions it touches count.
+    const whole = at.length <= 12;
     /** How many more wrong answers are needed in all. Dropping an idea from the quiz altogether is not a fix. */
     const lack = (ms: Mark[]) => ideas.reduce((s, _, k) => {
       const on = ms.filter((m) => m.on[k]).length, wrong = ms.filter((m) => m.wrong[k]).length;
-      return s + (on ? Math.max(0, Math.floor(on * (1 - passMark) + 1e-9) + 1 - wrong) : 9);
+      return s + (on ? Math.max(0, Math.floor((whole ? at.length : on) * (1 - passMark) + 1e-9) + 1 - wrong) : 9);
     }, 0);
-    const cand = pool(topic, at.map((i) => quiz[i])).map((q) => ({ q, m: mark(q) })).filter((c) => c.m.wrong.some(Boolean) && !others.some((d) => touches(d, c.q)));
-    const now = new Map(at.map((i) => [i, mark(quiz[i])])), done = new Set<number>();
+    /** Small nudge towards numbers the quiz does not use yet, so the new questions do not all look the same. */
+    const numbers = (q: Question) => (q.kind === "compare" ? q.nums.map((x) => x.text) : q.text.match(/\d+/g) ?? []);
+    const like = (q: Question, i: number) => { const mine = numbers(q); return at.reduce((s, j) => s + (j === i ? 0 : mine.filter((x) => numbers(quiz[j]).includes(x)).length * (done.has(j) ? 2 : 1)), 0); };
+    /** The right answer should not always be the first number, or a student could pass by picking the first one every time. */
+    const first = (q: Question) => q.kind === "compare" && q.nums.length === 2 && truth(q) === q.nums[0].text;
+    const oneSided = (q: Question, i: number) => (q.kind === "compare" ? Math.abs(at.filter((j) => (j === i ? first(q) : first(quiz[j]))).length * 2 - at.length) : 0);
+    const done = new Set<number>(), cand = pool(topic, at.map((i) => quiz[i])).map((q) => ({ q, m: mark(q) })).filter((c) => c.m.wrong.some(Boolean) && !others.some((d) => touches(d, c.q)));
+    const now = new Map(at.map((i) => [i, mark(quiz[i])]));
     for (let left = lack([...now.values()]); left > 0 && done.size < at.length;) {
       let best: { i: number; c: (typeof cand)[number]; v: number } | null = null;
       for (const i of at) if (!done.has(i)) {
         const rest = at.filter((j) => j !== i).map((j) => now.get(j)!), keep = now.get(i)!.wrong.filter(Boolean).length * .1;
         for (const c of cand) {
-          const v = lack([...rest, c.m]) - c.m.kinds * .01 + keep * .1;
+          const v = lack([...rest, c.m]) - c.m.kinds * .01 + keep * .1 + like(c.q, i) * .012 + oneSided(c.q, i) * .03;
           if ((!best || v < best.v - 1e-9) && !quiz.some((x) => x.text === c.q.text)) best = { i, c, v };
         }
       }

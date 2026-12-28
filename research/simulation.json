@@ -1,0 +1,10 @@
+{
+ "each": 2000,
+ "slip": 0.05,
+ "understandBefore": 0.95125,
+ "understandAfter": 0.9475833333333333,
+ "wrongBefore": 0.9207777777777778,
+ "wrongAfter": 0.07627777777777778,
+ "namedBefore": 0.10605555555555556,
+ "namedAfter": 0.6998888888888889
+}
