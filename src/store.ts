@@ -1,6 +1,6 @@
 import { parseQuiz, type Question } from "./engine/parse";
 import { SAMPLES } from "./samples";
-const KEY = "wrong-rule-quiz";
+const KEY = "slipthrough-quiz";
 let saved: { text?: string; pass?: number } = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) ?? "{}"); } catch { /* a blocked or damaged store only means we start fresh */ }
 export const state = { text: typeof saved.text === "string" && saved.text.trim() ? saved.text : SAMPLES[0].lines.join("\n"), pass: typeof saved.pass === "number" ? saved.pass : 0.8 };

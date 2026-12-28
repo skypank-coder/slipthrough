@@ -16,7 +16,7 @@ function story(toTool: () => void): HTMLElement {
     out.append(h("p", { class: "lead" }, yes ? "Most of us would say yes. " : "Good instinct. ", "Ask her one more question."),
       h("div", { class: "extra" }, h("p", { class: "big" }, "0.45 or 0.6"), h("p", null, "Maya picks ", h("b", null, "0.45"), ". “45 is more than 6.”")),
       h("p", { class: "lead" }, "All five right answers came from a wrong rule: longer is bigger. The quiz never noticed."),
-      h("button", { type: "button", class: "go", onclick: toTool }, "See which wrong ideas pass this quiz"));
+      h("button", { type: "button", class: "go", onclick: toTool }, "See which wrong ideas slip through"));
     out.classList.add("open");
   };
   const ask = h("div", { class: "ask" }, h("button", { type: "button", class: "go", onclick: () => answer(true) }, "Yes, she does"), h("button", { type: "button", class: "go plain", onclick: () => answer(false) }, "I'm not sure"));
@@ -47,7 +47,7 @@ export function home(): HTMLElement {
     if (n) actions.append(h("button", { type: "button", class: "go", onclick: mend }, "Fix this quiz"));
     if (old !== null) actions.append(h("button", { type: "button", class: "go plain", onclick: () => { load(old!, ""); old = null; swapped = new Set(); check(true); } }, "Put my old quiz back"));
     actions.append(h("button", { type: "button", class: "go plain", onclick: () => { fillSheet(qs); print(); } }, "Print quiz and answer key"));
-    const head = n ? `${n} of ${plural(lanes.length, "wrong idea")} ${n === 1 ? "gets" : "get"} through this quiz.` : `No wrong idea on the list gets through this quiz.`;
+    const head = n ? `${n} of ${plural(lanes.length, "wrong idea")} ${n === 1 ? "slips" : "slip"} through this quiz.` : `No wrong idea on the list slips through this quiz.`;
     result.replaceChildren(h("h2", null, head),
       h("p", { class: "sub" }, n ? `A student could score ${Math.round(state.pass * 100)}% or more and still believe it.` : "A student who understands still gets full marks. A student with one of these ideas does not.", " Pick a square to see why."),
       swaps ? swaps : "", c.el,
@@ -58,7 +58,7 @@ export function home(): HTMLElement {
   function mend() {
     const lines = parseQuiz(state.text), qs = lines.flatMap((p) => (p.ok ? [p.q] : [])), f = fix(qs, state.pass);
     old = state.text; swapped = new Set(f.swaps.map((s) => s.at));
-    swaps = h("div", { class: "swaps" }, h("h3", null, f.done ? `${plural(f.swaps.length, "question")} changed. The rest is yours.` : `${plural(f.swaps.length, "question")} changed, but some ideas still get through. Add a question or two and check again.`),
+    swaps = h("div", { class: "swaps" }, h("h3", null, f.done ? `${plural(f.swaps.length, "question")} changed. The rest is yours.` : `${plural(f.swaps.length, "question")} changed, but some ideas still slip through. Add a question or two and check again.`),
       h("ul", null, f.swaps.map((s) => h("li", null, h("s", null, s.from.text), h("ins", null, s.to.text), h("span", null, "Catches: " + s.catches.map((c) => idea(c).name.toLowerCase()).join(", "))))));
     load(f.quiz.map((q) => q.text).join("\n"), "Changed questions are underlined in yellow on the court."); check(true); swaps = null; result.focus({ preventScroll: true }); result.scrollIntoView({ behavior: "smooth", block: "start" });
   }

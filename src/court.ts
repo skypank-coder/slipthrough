@@ -15,7 +15,7 @@ export function court(lanes: Lane[], qs: Question[], swapped: Set<number>): { el
     });
     const token = h("span", { class: "token", "aria-hidden": "true" });
     const line = h("ol", { class: "squares" }, squares, token);
-    const end = h("p", { class: "end" }, h("b", null, `${l.score} of ${l.of}`), l.passes ? "Gets through" : "Caught");
+    const end = h("p", { class: "end" }, h("b", null, `${l.score} of ${l.of}`), l.passes ? "Slips through" : "Caught");
     return { l, squares, token, end, el: h("li", { class: `lane ${l.passes ? "through" : "stopped"}` }, h("div", { class: "who" }, h("h3", null, l.idea.name), h("p", null, `“${l.idea.says}”`)), line, end, note) };
   });
   const el = h("ol", { class: "court", "aria-label": "Wrong ideas and how far each one gets" }, rows.map((r) => r.el));
