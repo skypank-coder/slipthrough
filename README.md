@@ -4,7 +4,7 @@
 
 <p align="center"><b>Find the wrong ideas your quiz would give full marks.</b></p>
 
-<p align="center"><a href="https://skypank-coder.github.io/wrong-rule/"><b>Open the tool</b></a> &nbsp;·&nbsp; <a href="#how-it-was-tested"><b>See the test results</b></a></p>
+<p align="center"><a href="https://skypank-coder.github.io/wrong-rule/"><b>Open the tool</b></a> &nbsp;·&nbsp; <a href="https://youtu.be/oWBzE68tDz4"><b>Watch the demo</b></a> &nbsp;·&nbsp; <a href="#how-it-was-tested"><b>See the test results</b></a></p>
 
 Maya gets every question right. She also believes that longer decimals are bigger. Her quiz only had questions where that wrong rule gives the right answer, so nobody finds out.
 
@@ -66,7 +66,7 @@ The one that surprised me is in the order of operations lesson. In Practice Set 
 | Understand it | 95% | 95% |
 | Follow a wrong idea that got through | 92% | 8% |
 
-**On itself.** 72 automatic tests check each rule against a worked example, many of them taken from the studies.
+**On itself.** 73 automatic tests check each rule against a worked example, many of them taken from the studies. One of them types 4,000 random and broken quizzes to make sure nothing crashes.
 
 Run it yourself:
 

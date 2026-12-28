@@ -71,17 +71,17 @@ function lex(s: string): Tok[] | null {
     const m = /^(\d+\/\d+|\d*\.\d+|\d+)/.exec(s.slice(i));
     if (m) {
       if (prev && (prev.t === ")" || prev.t === "num")) { if (prev.t === "num") return null; out.push({ t: "op", v: "*" }); }
-      const w = readNumber(m[1])!; out.push({ t: "num", v: w.val, w }); i += m[1].length; continue;
+      const w = readNumber(m[1]); if (!w) return null; out.push({ t: "num", v: w.val, w }); i += m[1].length; continue;
     }
     if (c === "-" && start) {
       const k = /^-\s*(\d+\/\d+|\d*\.\d+|\d+)/.exec(s.slice(i)); if (!k) return null;
-      const w = readNumber("-" + k[1])!; out.push({ t: "num", v: w.val, w }); i += k[0].length; continue;
+      const w = readNumber("-" + k[1]); if (!w) return null; out.push({ t: "num", v: w.val, w }); i += k[0].length; continue;
     }
     if (c === "(") {
       // (-4) is a number in brackets, not a step to do first.
       const k = /^\(\s*(-\s*(?:\d+\/\d+|\d*\.\d+|\d+))\s*\)/.exec(s.slice(i));
       if (prev && (prev.t === "num" || prev.t === ")")) out.push({ t: "op", v: "*" });
-      if (k) { const w = readNumber(k[1].replace(/\s/g, ""))!; out.push({ t: "num", v: w.val, w }); i += k[0].length; continue; }
+      if (k) { const w = readNumber(k[1].replace(/\s/g, "")); if (!w) return null; out.push({ t: "num", v: w.val, w }); i += k[0].length; continue; }
       out.push({ t: "(" }); i++; continue;
     }
     if (c === ")") { if (!prev || prev.t === "op" || prev.t === "(") return null; out.push({ t: ")" }); i++; continue; }
